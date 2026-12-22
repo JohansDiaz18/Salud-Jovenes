@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salud sin vueltas | Guía para jóvenes (14–19)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #111827;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --danger: #fb7185;
+      --border: rgba(148, 163, 184, 0.22);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(52, 211, 153, 0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 28px 24px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.92));
+    }
+
+    .badge {
+      align-self: flex-start;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #06283d;
+      background: var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 68ch;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.65);
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    nav a:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    section {
+      margin-top: 28px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      color: var(--accent);
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .myth-card {
+      border-left: 4px solid var(--danger);
+    }
+
+    .fact-card {
+      border-left: 4px solid var(--accent-2);
+    }
+
+    .alert {
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.1);
+      color: var(--text);
+    }
+
+    .alert strong {
+      color: var(--warn);
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .check-item input {
+      margin-top: 3px;
+      accent-color: var(--accent-2);
+      transform: scale(1.15);
+    }
+
+    .check-item span.done {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    .progress-bar {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--accent-2);
+      font-weight: 600;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 36px;
+      padding: 18px 20px;
+      border-top: 1px solid var(--border);
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Jóvenes 14–19 años · Educación en salud</span>
+      <h1>Entender tus remedios no es perder el tiempo</h1>
+      <p class="lead">
+        Cuando te recetan hierro, ácido fólico o un protector gástrico como el omeprazol, es fácil que dé lata o parezca innecesario. Aquí tienes lo esencial, sin rodeos y con criterio.
+      </p>
+      <nav aria-label="Secciones">
+        <a href="#para-que">Para qué sirve cada uno</a>
+        <a href="#mitos">Mitos vs. realidad</a>
+        <a href="#cuerpo">Estómago y rutina</a>
+        <a href="#vencimiento">Sobras y vencimiento</a>
+        <a href="#checklist">Checklist diario</a>
+        <a href="#faq">Preguntas clave</a>
+      </nav>
+    </header>
+
+    <section id="para-que">
+      <h2>Para qué sirve cada parte del tratamiento</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Hierro y ácido fólico</h3>
+          <p>
+            Son piezas centrales para la producción de glóbulos rojos y el transporte de oxígeno. Si hay anemia o déficit, sostener el plan ayuda a recuperar energía de forma gradual.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Omeprazol (protector gástrico)</h3>
+          <p>
+            Reduce la producción de ácido en el estómago. A veces se indica para proteger la mucosa si otros medicamentos irritan, o para controlar acidez/reflujo persistente.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Por qué a veces se juntan</h3>
+          <p>
+            Que una pastilla "no te suene" no significa que sobre. Si tienes dudas sobre su rol en tu caso, pedirle al médico una explicación concreta es parte de cuidarte.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="mitos">
+      <h2>Mitos vs. realidad</h2>
+      <div class="grid">
+        <article class="card myth-card">
+          <h3>Mito: "Si tomo doble hierro, me recupero más rápido"</h3>
+          <p>
+            El cuerpo no acelera la anemia a voluntad. Subir la dosis por cuenta propia aumenta el riesgo de toxicidad y molestias digestivas severas.
+          </p>
+        </article>
+        <article class="card fact-card">
+          <h3>Realidad: La dosis se ajusta con exámenes</h3>
+          <p>
+            Solo el equipo médico debería cambiar cantidades o frecuencias según tus controles reales y tu tolerancia.
+          </p>
+        </article>
+        <article class="card myth-card">
+          <h3>Mito: "Si me sobran cajas, da igual"</h3>
+          <p>
+            Acumular frascos sin revisar fechas facilita errores de toma o uso de productos degradados.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="cuerpo">
+      <h2>Tu estómago, el sueño y la constancia</h2>
+      <div class="alert">
+        <strong>Molestias al empezar:</strong> Al iniciar hierro, es frecuente notar hinchazón, cambios en el tránsito o despertares incómodos para ir al baño. Si el malestar es intenso, persiste o altera tu descanso, vale la pena avisar antes de abandonar o improvisar.
+      </div>
+    </section>
+
+    <section id="vencimiento">
+      <h2>¿Qué hacer con las pastillas que sobran?</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Revisar siempre el envase</h3>
+          <p>
+            Los medicamentos tienen fecha de vencimiento y condiciones de almacenaje. Con el tiempo pueden perder eficacia o alterarse.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Disposición segura</h3>
+          <p>
+            No las botes a la basura común ni al desagüe sin orientación; consulta en farmacia o centro de salud por puntos de descarte seguro.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="checklist">
+      <h2>Checklist práctico para tu rutina</h2>
+      <div class="checklist" id="checklist-container">
+        <label class="check-item">
+          <input type="checkbox" />
+          <span>Revisar la fecha de vencimiento antes de tomar cualquier blíster.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span>Respetar la dosis diaria indicada (sin adelantar ni duplicar tomas).</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span>Anotar si aparece dolor fuerte, náuseas o cortes de sueño recurrentes.</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" />
+          <span>Llevar una pregunta concreta al próximo control: "¿Para qué necesito cada pastilla?".</span>
+        </label>
+      </div>
+      <div class="progress-bar" id="progress-text">Completado: 0 / 4</div>
+    </section>
+
+    <section id="faq">
+      <h2>Preguntas que vale la pena hacer en consulta</h2>
+      <details>
+        <summary>¿Qué pasa si me da flojera o se me olvida una toma?</summary>
+        <p>
+          Pasa más de lo que se admite. Evita compensar tomando el doble al día siguiente y pregunta cómo retomar el horario.
+        </p>
+      </details>
+      <details>
+        <summary>¿Cuándo es señal de consultar de inmediato?</summary>
+        <p>
+          Si hay dolor abdominal intenso, vómitos persistentes, mareos marcados, desmayos o deposiciones muy oscuras/con sangre.
+        </p>
+      </details>
+    </section>
+
+    <footer>
+      Contenido educativo orientado a adolescentes y jóvenes (14–19 años). No reemplaza la evaluación ni las indicaciones de un profesional de la salud.
+    </footer>
+  </div>
+
+  <script>
+    const boxes = Array.from(document.querySelectorAll('#checklist-container input[type="checkbox"]'));
+    const progressText = document.getElementById('progress-text');
+
+    function updateProgress() {
+      const done = boxes.filter(b => b.checked).length;
+      progressText.textContent = `Completado: ${done} / ${boxes.length}`;
+      boxes.forEach(box => {
+        const labelSpan = box.nextElementSibling;
+        if (labelSpan) labelSpan.classList.toggle('done', box.checked);
+      });
+    }
+
+    boxes.forEach(box => box.addEventListener('change', updateProgress));
+  </script>
+</body>
+</html>
